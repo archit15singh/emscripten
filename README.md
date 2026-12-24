@@ -1,0 +1,1 @@
+Sphinx logs replace the temporary checkout prefix with <workspace>. The receipt hashes refer to the original logs. For runtime checks, set EMCC to the bootstrapped compiler, provide config and run sh compile.sh, then node test.cjs and node browser.cjs with Playwright installed under tools.

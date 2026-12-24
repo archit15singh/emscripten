@@ -1,0 +1,13 @@
+161.0.8219.4
+default initial 0
+Tried to spawn a new thread, but the thread pool is exhausted.
+This might result in a deadlock unless some threads eventually exit or the code explicitly breaks out to the event loop.
+If you want to increase the pool size, use setting `-sPTHREAD_POOL_SIZE=...`.
+If you want to throw an explicit error instead of the risk of deadlocking in those cases, use setting `-sPTHREAD_POOL_SIZE_STRICT=2`.
+default 1 completed, original worker idle
+default 2 completed, original worker idle
+default 3 completed, original worker idle
+one initial 1
+one 1 completed, original worker idle
+one 2 completed, original worker idle
+one 3 completed, original worker idle

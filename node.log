@@ -1,0 +1,8 @@
+default initial 0
+default 1 completed, original worker idle
+default 2 completed, original worker idle
+default 3 completed, original worker idle
+one initial 1
+one 1 completed, original worker idle
+one 2 completed, original worker idle
+one 3 completed, original worker idle

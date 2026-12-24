@@ -1,0 +1,69 @@
+{
+  "base": "3619a4ccc0caf429721179071c1f2c52c47e961c",
+  "candidate": "8ea1c1e3eca156e4de2fdda89b92a237b5ace2a4",
+  "allowed_paths": [
+    "site/source/docs/porting/pthreads.rst"
+  ],
+  "regression_paths": [],
+  "command": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nfrom html import unescape\nimport re,sys\ns=' '.join(unescape(re.sub('<[^>]*>','',Path(sys.argv[1]).read_text())).split())\nassert 'PTHREAD_POOL_SIZE' in s and 'pthread_create' in s\nif not all(t in s for t in ['returns its web worker to the pool','even if you omit','debugger','reuse']):\n sys.exit('Worker reuse after cleanup is undocumented')\nprint('Guide explains worker reuse after cleanup with default pool settings')\n",
+    "site/build/html/docs/porting/pthreads.html"
+  ],
+  "timeout_seconds": 180,
+  "before": {
+    "exit": 1,
+    "contains": "Worker reuse after cleanup is undocumented"
+  },
+  "after": {
+    "exit": 0,
+    "contains": "Guide explains worker reuse"
+  },
+  "readiness": {
+    "live_entrypoint": "Rendered Pthreads support page",
+    "setup": {
+      "name": "Sphinx HTML build",
+      "command": [
+        "sh",
+        "-ec",
+        "make -C site clean html"
+      ],
+      "contains": "Build finished"
+    },
+    "controls": [
+      {
+        "name": "Preallocation example",
+        "command": [
+          "sh",
+          "-ec",
+          "grep -o navigator.hardwareConcurrency site/build/html/docs/porting/pthreads.html"
+        ],
+        "contains": "navigator.hardwareConcurrency",
+        "kind": "normal"
+      },
+      {
+        "name": "Event loop warning",
+        "command": [
+          "sh",
+          "-ec",
+          "grep -o \"return to the event loop\" site/build/html/docs/porting/pthreads.html"
+        ],
+        "contains": "return to the event loop",
+        "kind": "boundary"
+      }
+    ],
+    "exclusions": {
+      "failure": "Documentation only. No change to runtime error handling."
+    },
+    "suite": {
+      "name": "Full Sphinx rebuild with warnings as errors",
+      "command": [
+        "sh",
+        "-ec",
+        "make -C site clean html"
+      ],
+      "contains": "build succeeded"
+    }
+  }
+}

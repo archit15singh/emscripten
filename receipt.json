@@ -1,0 +1,151 @@
+{
+  "base": "3619a4ccc0caf429721179071c1f2c52c47e961c",
+  "candidate": "8ea1c1e3eca156e4de2fdda89b92a237b5ace2a4",
+  "contract_sha256": "66106a63f270a11e15efb72d9647d522c4c1e391fe13366e67fdc0fab3f6c640",
+  "regression_paths": [],
+  "command": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nfrom html import unescape\nimport re,sys\ns=' '.join(unescape(re.sub('<[^>]*>','',Path(sys.argv[1]).read_text())).split())\nassert 'PTHREAD_POOL_SIZE' in s and 'pthread_create' in s\nif not all(t in s for t in ['returns its web worker to the pool','even if you omit','debugger','reuse']):\n sys.exit('Worker reuse after cleanup is undocumented')\nprint('Guide explains worker reuse after cleanup with default pool settings')\n",
+    "site/build/html/docs/porting/pthreads.html"
+  ],
+  "before": {
+    "exit": 1,
+    "expected_exit": 1,
+    "signal": "Worker reuse after cleanup is undocumented",
+    "signal_observed": true,
+    "log": "before.log",
+    "log_sha256": "3dc8e5cac1d2d88e326dccc4f4a5c1937369b2619facfb9a5488fc0379823bf6",
+    "passed": true
+  },
+  "after": {
+    "exit": 0,
+    "expected_exit": 0,
+    "signal": "Guide explains worker reuse",
+    "signal_observed": true,
+    "log": "after.log",
+    "log_sha256": "d06fa0f356e2a6968884f5d03d5b7c248da683b0e9b57d12b86e81b56b9aef16",
+    "passed": true
+  },
+  "readiness": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "live_entrypoint": "Rendered Pthreads support page",
+    "setup": {
+      "baseline": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "Build finished",
+        "signal_observed": true,
+        "log": "baseline-setup.log",
+        "log_sha256": "ce492b0f92761c28d02e195f0551898a1d4a73b601880f3a9fd4ded4b889ca6d",
+        "passed": true,
+        "name": "Sphinx HTML build",
+        "command": [
+          "sh",
+          "-ec",
+          "make -C site clean html"
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "Build finished",
+        "signal_observed": true,
+        "log": "candidate-setup.log",
+        "log_sha256": "a2a74ba0a3ef884096879cc0a243898c5b305543c81d592feff76deb130690f8",
+        "passed": true,
+        "name": "Sphinx HTML build",
+        "command": [
+          "sh",
+          "-ec",
+          "make -C site clean html"
+        ]
+      }
+    },
+    "controls": {
+      "baseline": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "navigator.hardwareConcurrency",
+          "signal_observed": true,
+          "log": "baseline-control-1.log",
+          "log_sha256": "c82ffe5a273602891a7b13253ab302eff20c35c85f340f42f5ba4d0e6bd2aa80",
+          "passed": true,
+          "name": "Preallocation example",
+          "command": [
+            "sh",
+            "-ec",
+            "grep -o navigator.hardwareConcurrency site/build/html/docs/porting/pthreads.html"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "return to the event loop",
+          "signal_observed": true,
+          "log": "baseline-control-2.log",
+          "log_sha256": "1a924b04037f10d58df02cce8af60596e996d7d64ade9516e059f2c95d527bf0",
+          "passed": true,
+          "name": "Event loop warning",
+          "command": [
+            "sh",
+            "-ec",
+            "grep -o \"return to the event loop\" site/build/html/docs/porting/pthreads.html"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "navigator.hardwareConcurrency",
+          "signal_observed": true,
+          "log": "candidate-control-1.log",
+          "log_sha256": "c82ffe5a273602891a7b13253ab302eff20c35c85f340f42f5ba4d0e6bd2aa80",
+          "passed": true,
+          "name": "Preallocation example",
+          "command": [
+            "sh",
+            "-ec",
+            "grep -o navigator.hardwareConcurrency site/build/html/docs/porting/pthreads.html"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "return to the event loop",
+          "signal_observed": true,
+          "log": "candidate-control-2.log",
+          "log_sha256": "1a924b04037f10d58df02cce8af60596e996d7d64ade9516e059f2c95d527bf0",
+          "passed": true,
+          "name": "Event loop warning",
+          "command": [
+            "sh",
+            "-ec",
+            "grep -o \"return to the event loop\" site/build/html/docs/porting/pthreads.html"
+          ]
+        }
+      ]
+    },
+    "suite": {
+      "exit": 0,
+      "expected_exit": 0,
+      "signal": "build succeeded",
+      "signal_observed": true,
+      "log": "suite.log",
+      "log_sha256": "a2a74ba0a3ef884096879cc0a243898c5b305543c81d592feff76deb130690f8",
+      "passed": true,
+      "name": "Full Sphinx rebuild with warnings as errors",
+      "command": [
+        "sh",
+        "-ec",
+        "make -C site clean html"
+      ]
+    },
+    "exclusions": {
+      "failure": "Documentation only. No change to runtime error handling."
+    }
+  },
+  "verdict": "verified"
+}

@@ -1,0 +1,234 @@
+rm -rf build/*
+sphinx-build -b html -d build/doctrees  -W source build/html
+Running Sphinx v8.1.3
+loading translations [en]... done
+making output directory... done
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [html]: targets for 91 source files that are out of date
+updating environment: [new config] 91 added, 0 changed, 0 removed
+reading sources... [  1%] docs/api_reference/Filesystem-API
+reading sources... [  2%] docs/api_reference/advanced-apis
+reading sources... [  3%] docs/api_reference/bind.h
+reading sources... [  4%] docs/api_reference/console.h
+reading sources... [  5%] docs/api_reference/emscripten.h
+reading sources... [  7%] docs/api_reference/fetch
+reading sources... [  8%] docs/api_reference/fiber.h
+reading sources... [  9%] docs/api_reference/html5.h
+reading sources... [ 10%] docs/api_reference/index
+reading sources... [ 11%] docs/api_reference/module
+reading sources... [ 12%] docs/api_reference/preamble.js
+reading sources... [ 13%] docs/api_reference/proxying.h
+reading sources... [ 14%] docs/api_reference/stack.h
+reading sources... [ 15%] docs/api_reference/trace.h
+reading sources... [ 16%] docs/api_reference/val.h
+reading sources... [ 18%] docs/api_reference/wasm_audio_worklets
+reading sources... [ 19%] docs/api_reference/wasm_workers
+reading sources... [ 20%] docs/building_from_source/configuring_emscripten_settings
+reading sources... [ 21%] docs/building_from_source/index
+reading sources... [ 22%] docs/building_from_source/toolchain_what_is_needed
+reading sources... [ 23%] docs/building_from_source/verify_emscripten_environment
+reading sources... [ 24%] docs/compiling/Building-Projects
+reading sources... [ 25%] docs/compiling/CMake
+reading sources... [ 26%] docs/compiling/Contrib-Ports
+reading sources... [ 27%] docs/compiling/CrossOriginStorage
+reading sources... [ 29%] docs/compiling/Deploying-Pages
+reading sources... [ 30%] docs/compiling/Dynamic-Linking
+reading sources... [ 31%] docs/compiling/GitLab
+reading sources... [ 32%] docs/compiling/Modularized-Output
+reading sources... [ 33%] docs/compiling/Running-html-files-with-emrun
+reading sources... [ 34%] docs/compiling/WebAssembly
+reading sources... [ 35%] docs/compiling/best_practices
+reading sources... [ 36%] docs/compiling/index
+reading sources... [ 37%] docs/contributing/AUTHORS
+reading sources... [ 38%] docs/contributing/contributing
+reading sources... [ 40%] docs/contributing/developers_guide
+reading sources... [ 41%] docs/contributing/index
+reading sources... [ 42%] docs/debugging/Sanitizers
+reading sources... [ 43%] docs/getting_started/FAQ
+reading sources... [ 44%] docs/getting_started/Tutorial
+reading sources... [ 45%] docs/getting_started/bug_reports
+reading sources... [ 46%] docs/getting_started/downloads
+reading sources... [ 47%] docs/getting_started/index
+reading sources... [ 48%] docs/getting_started/test-suite
+reading sources... [ 49%] docs/index
+reading sources... [ 51%] docs/introducing_emscripten/Talks-and-Publications
+reading sources... [ 52%] docs/introducing_emscripten/about_emscripten
+reading sources... [ 53%] docs/introducing_emscripten/community
+reading sources... [ 54%] docs/introducing_emscripten/emscripten_license
+reading sources... [ 55%] docs/introducing_emscripten/index
+reading sources... [ 56%] docs/introducing_emscripten/release_notes
+reading sources... [ 57%] docs/optimizing/Module-Splitting
+reading sources... [ 58%] docs/optimizing/Optimizing-Code
+reading sources... [ 59%] docs/optimizing/Optimizing-WebGL
+reading sources... [ 60%] docs/optimizing/Profiling-Toolchain
+reading sources... [ 62%] docs/porting/Audio
+reading sources... [ 63%] docs/porting/Debugging
+reading sources... [ 64%] docs/porting/asyncify
+reading sources... [ 65%] docs/porting/connecting_cpp_and_javascript/Interacting-with-code
+reading sources... [ 66%] docs/porting/connecting_cpp_and_javascript/WebIDL-Binder
+reading sources... [ 67%] docs/porting/connecting_cpp_and_javascript/embind
+reading sources... [ 68%] docs/porting/connecting_cpp_and_javascript/index
+reading sources... [ 69%] docs/porting/emscripten-runtime-environment
+reading sources... [ 70%] docs/porting/exceptions
+reading sources... [ 71%] docs/porting/files/Synchronous-Virtual-XHR-Backed-File-System-Usage
+reading sources... [ 73%] docs/porting/files/file_systems_overview
+reading sources... [ 74%] docs/porting/files/index
+reading sources... [ 75%] docs/porting/files/packaging_files
+reading sources... [ 76%] docs/porting/guidelines/api_limitations
+reading sources... [ 77%] docs/porting/guidelines/browser_limitations
+reading sources... [ 78%] docs/porting/guidelines/function_pointer_issues
+reading sources... [ 79%] docs/porting/guidelines/index
+reading sources... [ 80%] docs/porting/guidelines/portability_guidelines
+reading sources... [ 81%] docs/porting/index
+reading sources... [ 82%] docs/porting/multimedia_and_graphics/EGL-Support-in-Emscripten
+reading sources... [ 84%] docs/porting/multimedia_and_graphics/OpenGL-support
+reading sources... [ 85%] docs/porting/multimedia_and_graphics/WebGPU-support
+reading sources... [ 86%] docs/porting/multimedia_and_graphics/index
+reading sources... [ 87%] docs/porting/networking
+reading sources... [ 88%] docs/porting/pthreads
+reading sources... [ 89%] docs/porting/setjmp-longjmp
+reading sources... [ 90%] docs/porting/simd
+reading sources... [ 91%] docs/site/about
+reading sources... [ 92%] docs/site/glossary
+reading sources... [ 93%] docs/site/index
+reading sources... [ 95%] docs/tools_reference/emcc
+reading sources... [ 96%] docs/tools_reference/emcmdprompt
+reading sources... [ 97%] docs/tools_reference/emsdk
+reading sources... [ 98%] docs/tools_reference/index
+reading sources... [ 99%] docs/tools_reference/settings_reference
+reading sources... [100%] index
+
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... <workspace>/candidate/site/source/docs/api_reference/index.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/api_reference/index
+<workspace>/candidate/site/source/docs/building_from_source/index.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/building_from_source/index
+<workspace>/candidate/site/source/docs/compiling/Building-Projects.rst: document is referenced in multiple toctrees: ['docs/compiling/index', 'docs/porting/index'], selecting: docs/porting/index <- docs/compiling/Building-Projects
+<workspace>/candidate/site/source/docs/compiling/index.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/compiling/index
+<workspace>/candidate/site/source/docs/contributing/index.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/contributing/index
+<workspace>/candidate/site/source/docs/debugging/Sanitizers.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/debugging/Sanitizers
+<workspace>/candidate/site/source/docs/getting_started/index.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/getting_started/index
+<workspace>/candidate/site/source/docs/introducing_emscripten/index.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/introducing_emscripten/index
+<workspace>/candidate/site/source/docs/optimizing/Optimizing-Code.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/optimizing/Optimizing-Code
+<workspace>/candidate/site/source/docs/optimizing/Optimizing-WebGL.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/optimizing/Optimizing-WebGL
+<workspace>/candidate/site/source/docs/optimizing/Profiling-Toolchain.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/optimizing/Profiling-Toolchain
+<workspace>/candidate/site/source/docs/porting/index.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/porting/index
+<workspace>/candidate/site/source/docs/site/about.rst: document is referenced in multiple toctrees: ['docs/site/index', 'index'], selecting: index <- docs/site/about
+<workspace>/candidate/site/source/docs/tools_reference/index.rst: document is referenced in multiple toctrees: ['docs/index', 'index'], selecting: index <- docs/tools_reference/index
+done
+preparing documents... done
+copying assets... 
+copying static files... 
+Writing evaluated template result to <workspace>/candidate/site/build/html/_static/basic.css
+Writing evaluated template result to <workspace>/candidate/site/build/html/_static/language_data.js
+Writing evaluated template result to <workspace>/candidate/site/build/html/_static/documentation_options.js
+copying static files: done
+copying extra files... 
+copying extra files: done
+copying assets: done
+writing output... [  1%] docs/api_reference/Filesystem-API
+writing output... [  2%] docs/api_reference/advanced-apis
+writing output... [  3%] docs/api_reference/bind.h
+writing output... [  4%] docs/api_reference/console.h
+writing output... [  5%] docs/api_reference/emscripten.h
+writing output... [  7%] docs/api_reference/fetch
+writing output... [  8%] docs/api_reference/fiber.h
+writing output... [  9%] docs/api_reference/html5.h
+writing output... [ 10%] docs/api_reference/index
+writing output... [ 11%] docs/api_reference/module
+writing output... [ 12%] docs/api_reference/preamble.js
+writing output... [ 13%] docs/api_reference/proxying.h
+writing output... [ 14%] docs/api_reference/stack.h
+writing output... [ 15%] docs/api_reference/trace.h
+writing output... [ 16%] docs/api_reference/val.h
+writing output... [ 18%] docs/api_reference/wasm_audio_worklets
+writing output... [ 19%] docs/api_reference/wasm_workers
+writing output... [ 20%] docs/building_from_source/configuring_emscripten_settings
+writing output... [ 21%] docs/building_from_source/index
+writing output... [ 22%] docs/building_from_source/toolchain_what_is_needed
+writing output... [ 23%] docs/building_from_source/verify_emscripten_environment
+writing output... [ 24%] docs/compiling/Building-Projects
+writing output... [ 25%] docs/compiling/CMake
+writing output... [ 26%] docs/compiling/Contrib-Ports
+writing output... [ 27%] docs/compiling/CrossOriginStorage
+writing output... [ 29%] docs/compiling/Deploying-Pages
+writing output... [ 30%] docs/compiling/Dynamic-Linking
+writing output... [ 31%] docs/compiling/GitLab
+writing output... [ 32%] docs/compiling/Modularized-Output
+writing output... [ 33%] docs/compiling/Running-html-files-with-emrun
+writing output... [ 34%] docs/compiling/WebAssembly
+writing output... [ 35%] docs/compiling/best_practices
+writing output... [ 36%] docs/compiling/index
+writing output... [ 37%] docs/contributing/AUTHORS
+writing output... [ 38%] docs/contributing/contributing
+writing output... [ 40%] docs/contributing/developers_guide
+writing output... [ 41%] docs/contributing/index
+writing output... [ 42%] docs/debugging/Sanitizers
+writing output... [ 43%] docs/getting_started/FAQ
+writing output... [ 44%] docs/getting_started/Tutorial
+writing output... [ 45%] docs/getting_started/bug_reports
+writing output... [ 46%] docs/getting_started/downloads
+writing output... [ 47%] docs/getting_started/index
+writing output... [ 48%] docs/getting_started/test-suite
+writing output... [ 49%] docs/index
+writing output... [ 51%] docs/introducing_emscripten/Talks-and-Publications
+writing output... [ 52%] docs/introducing_emscripten/about_emscripten
+writing output... [ 53%] docs/introducing_emscripten/community
+writing output... [ 54%] docs/introducing_emscripten/emscripten_license
+writing output... [ 55%] docs/introducing_emscripten/index
+writing output... [ 56%] docs/introducing_emscripten/release_notes
+writing output... [ 57%] docs/optimizing/Module-Splitting
+writing output... [ 58%] docs/optimizing/Optimizing-Code
+writing output... [ 59%] docs/optimizing/Optimizing-WebGL
+writing output... [ 60%] docs/optimizing/Profiling-Toolchain
+writing output... [ 62%] docs/porting/Audio
+writing output... [ 63%] docs/porting/Debugging
+writing output... [ 64%] docs/porting/asyncify
+writing output... [ 65%] docs/porting/connecting_cpp_and_javascript/Interacting-with-code
+writing output... [ 66%] docs/porting/connecting_cpp_and_javascript/WebIDL-Binder
+writing output... [ 67%] docs/porting/connecting_cpp_and_javascript/embind
+writing output... [ 68%] docs/porting/connecting_cpp_and_javascript/index
+writing output... [ 69%] docs/porting/emscripten-runtime-environment
+writing output... [ 70%] docs/porting/exceptions
+writing output... [ 71%] docs/porting/files/Synchronous-Virtual-XHR-Backed-File-System-Usage
+writing output... [ 73%] docs/porting/files/file_systems_overview
+writing output... [ 74%] docs/porting/files/index
+writing output... [ 75%] docs/porting/files/packaging_files
+writing output... [ 76%] docs/porting/guidelines/api_limitations
+writing output... [ 77%] docs/porting/guidelines/browser_limitations
+writing output... [ 78%] docs/porting/guidelines/function_pointer_issues
+writing output... [ 79%] docs/porting/guidelines/index
+writing output... [ 80%] docs/porting/guidelines/portability_guidelines
+writing output... [ 81%] docs/porting/index
+writing output... [ 82%] docs/porting/multimedia_and_graphics/EGL-Support-in-Emscripten
+writing output... [ 84%] docs/porting/multimedia_and_graphics/OpenGL-support
+writing output... [ 85%] docs/porting/multimedia_and_graphics/WebGPU-support
+writing output... [ 86%] docs/porting/multimedia_and_graphics/index
+writing output... [ 87%] docs/porting/networking
+writing output... [ 88%] docs/porting/pthreads
+writing output... [ 89%] docs/porting/setjmp-longjmp
+writing output... [ 90%] docs/porting/simd
+writing output... [ 91%] docs/site/about
+writing output... [ 92%] docs/site/glossary
+writing output... [ 93%] docs/site/index
+writing output... [ 95%] docs/tools_reference/emcc
+writing output... [ 96%] docs/tools_reference/emcmdprompt
+writing output... [ 97%] docs/tools_reference/emsdk
+writing output... [ 98%] docs/tools_reference/index
+writing output... [ 99%] docs/tools_reference/settings_reference
+writing output... [100%] index
+
+generating indices... genindex done
+highlighting module code... 
+writing additional pages... search done
+copying images... [ 33%] docs/api_reference/device-orientation-axes.png
+copying images... [ 67%] docs/porting/files/FileSystemArchitecture.png
+copying images... [100%] _static/emscripten_logo_full.svg
+
+dumping search index in English (code: en)... done
+dumping object inventory... done
+build succeeded.
+
+The HTML pages are in build/html.
+
+Build finished. The HTML pages are in build/html.
