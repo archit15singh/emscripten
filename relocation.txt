@@ -1,0 +1,9 @@
+macOS arm64, SDK ab1a3ed05d0a9121828449ac081d2b918b96756b in two distinct roots.
+For each SDK set EM_LLVM_ROOT to its bin and EM_BINARYEN_ROOT to its root.
+Run ./embuilder build libhtml5 --force and compare libhtml5.a SHA-256.
+before SDK A 6703c9d02162b4ae5960977fb620d2cde97d56b2c6d7a8b0315d4b4a5b709986
+before SDK B 1524ff6f14b6d98b00cad5c45e9fdbc505f11c8353645f3c507ffc90863aac77
+after SDK A 36203ed2cba6deaab85f2c5f7423dff739c6793ae26317913f6349b5f08a41c0
+after SDK B 36203ed2cba6deaab85f2c5f7423dff739c6793ae26317913f6349b5f08a41c0
+Both candidate archives resolve /emsdk/clang/include/__stddef_size_t.h via llvm-dwarfdump --show-sources.
+Direct emcc -g -O2 -c system/lib/html5/emscripten_wget.c retained the local resource path.

@@ -1,0 +1,196 @@
+{
+  "base": "547023458678edcd959dc35425ada01ce31d87d3",
+  "candidate": "4853d16e57f991dfce3b48f42f4bcaf4a807df8b",
+  "contract_sha256": "b2cd1c1de625f85c6d2a8969a0440c62e7b6a6f8e7a20764e444703d94e3c371",
+  "regression_paths": [
+    "test/test_other.py"
+  ],
+  "command": [
+    "bash",
+    "-o",
+    "pipefail",
+    "-c",
+    "test/runner --cores=1 'other.test_dwarf_system_lib*' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+  ],
+  "before": {
+    "exit": 2,
+    "expected_exit": 2,
+    "signal": "FAILED (failures=2)",
+    "signal_observed": true,
+    "log": "before.log",
+    "log_sha256": "f688ed5f670f2c8b58cf20179baefa203688c8305d2f7c092259ccceedd7b804",
+    "passed": true
+  },
+  "after": {
+    "exit": 0,
+    "expected_exit": 0,
+    "signal": "Ran 2 tests",
+    "signal_observed": true,
+    "log": "after.log",
+    "log_sha256": "a91bb4fcd85fe27c95b99f15798c5718f5607352ec64e769e4292975dba843c5",
+    "passed": true
+  },
+  "readiness": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "live_entrypoint": "Built-in header paths in batched and unbatched system libraries",
+    "setup": {
+      "baseline": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "All checks passed",
+        "signal_observed": true,
+        "log": "baseline-setup.log",
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "passed": true,
+        "name": "Bootstrap and lint with pinned SDK configured",
+        "command": [
+          "bash",
+          "-ec",
+          "python3 bootstrap.py >/dev/null 2>&1; ruff check"
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "All checks passed",
+        "signal_observed": true,
+        "log": "candidate-setup.log",
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "passed": true,
+        "name": "Bootstrap and lint with pinned SDK configured",
+        "command": [
+          "bash",
+          "-ec",
+          "python3 bootstrap.py >/dev/null 2>&1; ruff check"
+        ]
+      }
+    },
+    "controls": {
+      "baseline": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "OK",
+          "signal_observed": true,
+          "log": "baseline-control-1.log",
+          "log_sha256": "c60f3b94774b282fe29f74051d55c8b5ac15a3c91ca4a730fd29a60eff52e15a",
+          "passed": true,
+          "name": "Object and linked DWARF",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "test/runner --cores=1 'other.test_dwarf' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "OK",
+          "signal_observed": true,
+          "log": "baseline-control-2.log",
+          "log_sha256": "950760d44d559fa16e9577b2dfd34d29eb64dfe6e61e55fadeb05ac792b12bd8",
+          "passed": true,
+          "name": "Line tables only",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "test/runner --cores=1 'other.test_debuginfo_line_tables_only' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "OK",
+          "signal_observed": true,
+          "log": "baseline-control-3.log",
+          "log_sha256": "b0cd0ee19c8fdc7595bb67832d91927fe7dc69a546b126106682076d8a6d16b7",
+          "passed": true,
+          "name": "Missing inputs",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "test/runner --cores=1 'other.test_no_input_files' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "OK",
+          "signal_observed": true,
+          "log": "candidate-control-1.log",
+          "log_sha256": "33248d0cdb4dd7ccc925373834c323886791da31e3a0bc6d3ec19754cd06abe4",
+          "passed": true,
+          "name": "Object and linked DWARF",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "test/runner --cores=1 'other.test_dwarf' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "OK",
+          "signal_observed": true,
+          "log": "candidate-control-2.log",
+          "log_sha256": "f48e870e9e6a3914b0686b8d090332965c42541938d180ed18e1a3069a049571",
+          "passed": true,
+          "name": "Line tables only",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "test/runner --cores=1 'other.test_debuginfo_line_tables_only' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "OK",
+          "signal_observed": true,
+          "log": "candidate-control-3.log",
+          "log_sha256": "98d4494e6169159911fabfca99230926d33b416e60060af8bf2371732993c220",
+          "passed": true,
+          "name": "Missing inputs",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "test/runner --cores=1 'other.test_no_input_files' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+          ]
+        }
+      ]
+    },
+    "suite": {
+      "exit": 0,
+      "expected_exit": 0,
+      "signal": "Ran 8 tests",
+      "signal_observed": true,
+      "log": "suite.log",
+      "log_sha256": "7c3bc00e7222444367e56e71a78c25075a11b355442ef26335c87068ff9a5c35",
+      "passed": true,
+      "name": "DWARF and adjacent checks",
+      "command": [
+        "bash",
+        "-o",
+        "pipefail",
+        "-c",
+        "test/runner --cores=1 'other.test_dwarf*' 'other.test_debuginfo_line_tables_only' 'other.test_no_input_files' 'other.test_separate_dwarf_with_filename' 'other.test_separate_dwarf_with_filename_and_path' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+      ]
+    },
+    "exclusions": {}
+  },
+  "verdict": "verified"
+}

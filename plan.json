@@ -1,0 +1,89 @@
+{
+  "base": "547023458678edcd959dc35425ada01ce31d87d3",
+  "candidate": "4853d16e57f991dfce3b48f42f4bcaf4a807df8b",
+  "allowed_paths": [
+    "test/test_other.py",
+    "tools/system_libs.py"
+  ],
+  "regression_paths": [
+    "test/test_other.py"
+  ],
+  "timeout_seconds": 240,
+  "command": [
+    "bash",
+    "-o",
+    "pipefail",
+    "-c",
+    "test/runner --cores=1 'other.test_dwarf_system_lib*' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+  ],
+  "before": {
+    "exit": 2,
+    "contains": "FAILED (failures=2)"
+  },
+  "after": {
+    "exit": 0,
+    "contains": "Ran 2 tests"
+  },
+  "readiness": {
+    "live_entrypoint": "Built-in header paths in batched and unbatched system libraries",
+    "setup": {
+      "name": "Bootstrap and lint with pinned SDK configured",
+      "command": [
+        "bash",
+        "-ec",
+        "python3 bootstrap.py >/dev/null 2>&1; ruff check"
+      ],
+      "contains": "All checks passed"
+    },
+    "controls": [
+      {
+        "kind": "normal",
+        "name": "Object and linked DWARF",
+        "command": [
+          "bash",
+          "-o",
+          "pipefail",
+          "-c",
+          "test/runner --cores=1 'other.test_dwarf' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+        ],
+        "contains": "OK"
+      },
+      {
+        "kind": "boundary",
+        "name": "Line tables only",
+        "command": [
+          "bash",
+          "-o",
+          "pipefail",
+          "-c",
+          "test/runner --cores=1 'other.test_debuginfo_line_tables_only' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+        ],
+        "contains": "OK"
+      },
+      {
+        "kind": "failure",
+        "name": "Missing inputs",
+        "command": [
+          "bash",
+          "-o",
+          "pipefail",
+          "-c",
+          "test/runner --cores=1 'other.test_no_input_files' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+        ],
+        "contains": "OK"
+      }
+    ],
+    "exclusions": {},
+    "suite": {
+      "name": "DWARF and adjacent checks",
+      "command": [
+        "bash",
+        "-o",
+        "pipefail",
+        "-c",
+        "test/runner --cores=1 'other.test_dwarf*' 'other.test_debuginfo_line_tables_only' 'other.test_no_input_files' 'other.test_separate_dwarf_with_filename' 'other.test_separate_dwarf_with_filename_and_path' 2>&1 | grep -E '^(Running [0-9]+ tests|Ran [0-9]+ test|OK$|FAIL|ERROR|AssertionError: .*/emsdk/clang/include/|test_[a-z_]+ )' | cut -c1-76"
+      ],
+      "contains": "Ran 8 tests"
+    }
+  }
+}
