@@ -1,0 +1,7 @@
+Running 2 tests
+FAIL
+FAIL
+FAIL: test_dwarf_system_lib (test_other.other.test_dwarf_system_lib)
+FAIL: test_dwarf_system_lib_no_batch (test_other.other.test_dwarf_system_lib
+Ran 2 tests in 1.321s
+FAILED (failures=2)
